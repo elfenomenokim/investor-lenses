@@ -6,7 +6,7 @@
 
 Investor Lenses is a collection of agent skills for investment analysis.
 
-[한국어](README.ko.md) · Python 3.9+ for SEC data · Node.js for the skills CLI
+[한국어](README.ko.md) · Python 3.10+ for SEC data · Node.js for the skills CLI
 
 [![license](https://img.shields.io/github/license/elfenomenokim/investor-lenses)](LICENSE)
 

@@ -6,7 +6,7 @@
 
 Investor Lenses는 투자 분석용 에이전트 스킬 모음입니다.
 
-[English](README.md) · SEC 데이터 조회: Python 3.9 이상 · 스킬 CLI: Node.js
+[English](README.md) · SEC 데이터 조회: Python 3.10 이상 · 스킬 CLI: Node.js
 
 [![라이선스](https://img.shields.io/github/license/elfenomenokim/investor-lenses)](LICENSE)
 

@@ -5,7 +5,7 @@
 1. From the project that should receive the skill, run `node --version` and
    `npx --version`. Both should print a version. Use a supported Node.js LTS
    release; install Node.js from [nodejs.org](https://nodejs.org/) if needed.
-   Run `python3 --version` for the SEC helper. It should print Python 3.9
+   Run `python3 --version` for the SEC helper. It should print Python 3.10
    or newer; on Windows try `py -3 --version` and use `py -3` in place of
    `python3`.
 2. For Claude Code or Codex, run the skills installer for the user's agent.
