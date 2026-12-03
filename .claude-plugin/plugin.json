@@ -1,6 +1,6 @@
 {
   "name": "buffett-lens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Apply Warren Buffett's investment framework to U.S. businesses using SEC filings.",
   "author": {
     "name": "El Fenomeno"

@@ -18,6 +18,6 @@ data, tokens, and account identifiers.
 ## Scope
 
 Report defects that disclose data or cause an unsafe file, command, or
-network operation. Public SEC reads during an explicitly requested data
-lookup are expected. Investment conclusions, missing issuer data, and stale
+network operation. Public SEC reads and reads of his public datasets during an
+explicitly requested data lookup are expected. Investment conclusions, missing issuer data, and stale
 filings are product issues rather than security reports.

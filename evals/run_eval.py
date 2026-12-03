@@ -22,6 +22,7 @@ import json
 import os
 import random
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -54,10 +55,18 @@ def score_row(r):
     return sum(r.get(k, 0) for k in DIMS) + r.get("fabrication", 0)
 
 
-def run_answer(spawn, answer_bin, clean_dir, prompt, timeout=900):
+def run_answer(spawn, answer_bin, clean_dir, prompt, timeout=900, skill_dir=None):
     prefix = shlex.split(os.path.expandvars(os.path.expanduser(spawn))) if spawn else []
     cmd = prefix + shlex.split(answer_bin) + [prompt]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=clean_dir)
+    with tempfile.TemporaryDirectory(dir=clean_dir) as td:
+        if skill_dir:
+            dest = Path(td) / ".claude" / "skills" / "damodaran-lens"
+            dest.mkdir(parents=True)
+            shutil.copy2(Path(skill_dir) / "SKILL.md", dest)
+            for subdir in ("references", "scripts"):
+                shutil.copytree(Path(skill_dir) / subdir, dest / subdir)
+        env = dict(os.environ, XDG_CACHE_HOME=td, SEC_FACTS_CACHE=str(Path(td) / "sec-cache"))
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=td, env=env)
     if r.returncode != 0:
         raise RuntimeError(f"answer failed: {r.stderr[:800]}")
     out = r.stdout.strip()
@@ -91,8 +100,10 @@ def run_pair(case, seed, rubric, skill_ctx, args):
     base = base_prompt(case)
     answers = {
         "with": run_answer(args.spawn, args.answer_bin, args.clean_dir,
-                           f"TASK CONTEXT: the analyst skill below applies to the question after it.\n\n{skill_ctx}\n\n{base}"),
-        "without": run_answer(args.spawn, args.answer_bin, args.clean_dir, base),
+                           f"TASK CONTEXT: the analyst skill below applies to the question after it.\n\n{skill_ctx}\n\n{base}",
+                           timeout=args.answer_timeout, skill_dir=args.skill_dir if args.copy_skill else None),
+        "without": run_answer(args.spawn, args.answer_bin, args.clean_dir, base,
+                              timeout=args.answer_timeout),
     }
     rng = random.Random(f"{seed}-{qid}")
     order = ["with", "without"]
@@ -118,6 +129,7 @@ def run_pair(case, seed, rubric, skill_ctx, args):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--skill", choices=("buffett-lens", "damodaran-lens"), default="buffett-lens")
     ap.add_argument("--cases", default=str(HERE / "cases.jsonl"))
     ap.add_argument("--rubric", default=str(HERE / "rubric.md"))
     ap.add_argument("--skill-dir", default=str(DEFAULT_SKILL))
@@ -126,10 +138,14 @@ def main():
     ap.add_argument("--limit", type=int, default=15)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--spawn", default="")
+    ap.add_argument("--copy-skill", action="store_true", help="copy skill resources into each with-arm temporary directory")
+    ap.add_argument("--answer-timeout", type=int, default=900)
     ap.add_argument("--answer-bin", required=True)
     ap.add_argument("--grader-bin", required=True)
     ap.add_argument("--clean-dir", required=True)
     args = ap.parse_args()
+    if args.skill == "damodaran-lens" and args.skill_dir == str(DEFAULT_SKILL):
+        args.skill_dir = str(HERE.parent / "skills" / args.skill)
     cases = [json.loads(l) for l in Path(args.cases).read_text(encoding="utf-8").splitlines() if l.strip()]
     rubric = Path(args.rubric).read_text(encoding="utf-8")
     skill_ctx = load_skill(args.skill_dir)

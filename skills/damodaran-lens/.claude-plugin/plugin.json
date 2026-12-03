@@ -1,0 +1,8 @@
+{
+  "name": "damodaran-lens",
+  "version": "0.2.0",
+  "description": "Apply Aswath Damodaran's valuation framework: story to numbers, DCF, cost of capital, pricing versus value.",
+  "author": { "name": "El Fenomeno" },
+  "repository": "https://github.com/elfenomenokim/investor-lenses",
+  "license": "MIT"
+}

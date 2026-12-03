@@ -18,6 +18,8 @@ into a scratch project. Run the offline CLI check from the repository root:
 
 ```sh
 python3 skills/buffett-lens/scripts/sec_facts.py --help
+python3 skills/damodaran-lens/scripts/dcf.py --help
+python3 skills/damodaran-lens/scripts/damodaran_data.py datasets
 ```
 
 For a change that affects the reasoning, repeat your example prompt in the
@@ -27,7 +29,8 @@ the underlying filing. Use a public ticker, not personal holdings.
 
 ## What makes a good patch
 
-- Cite sources and use the letter year for Buffett attributions.
+- Cite sources and use the letter year for Buffett attributions. For Damodaran, cite a dated
+  post, paper, dataset or lecture; do not present a paraphrase as a quotation.
 - Preserve the analyst default. A first-person imitation is opt-in.
 - Add a changelog entry for a user-visible change and list the checks you ran.
 - State which affected platforms and agent installations you did not test.

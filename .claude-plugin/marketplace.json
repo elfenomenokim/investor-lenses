@@ -1,6 +1,6 @@
 {
   "name": "investor-lenses",
-  "description": "Investor Lenses is a collection of agent skills for investment analysis.",
+  "description": "Investor Lenses is a collection of agent skills for investment analysis: business quality and owner earnings with buffett-lens, valuation and cost of capital with damodaran-lens.",
   "owner": {
     "name": "El Fenomeno"
   },
@@ -8,7 +8,18 @@
     {
       "name": "buffett-lens",
       "source": "./",
+      "skills": [
+        "./skills/buffett-lens"
+      ],
       "description": "Apply Warren Buffett's investment framework to U.S. businesses using SEC filings."
+    },
+    {
+      "name": "damodaran-lens",
+      "source": "./skills/damodaran-lens",
+      "skills": [
+        "."
+      ],
+      "description": "Apply Aswath Damodaran's valuation framework: story to numbers, DCF, cost of capital, pricing versus value."
     }
   ]
 }
