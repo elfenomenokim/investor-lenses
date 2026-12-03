@@ -1,0 +1,11 @@
+{
+  "name": "buffett-lens",
+  "version": "0.1.0",
+  "description": "Apply Warren Buffett's investment framework to U.S. businesses using SEC filings.",
+  "author": {
+    "name": "El Fenomeno"
+  },
+  "repository": "https://github.com/elfenomenokim/investor-lenses",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png"
+}

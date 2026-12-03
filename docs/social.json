@@ -1,0 +1,16 @@
+{
+  "name": "buffett-lens",
+  "sentence": "Analyze businesses like an owner, grounded in SEC filings.",
+  "tag": "Agent skill",
+  "terminal": [
+    "$ claude plugin validate --strict .",
+    "Provides:",
+    "  ❯ skills: buffett-lens:buffett-lens",
+    "✔ Validation passed"
+  ],
+  "flow": [
+    "Read SEC filings",
+    "Test the moat and owner earnings",
+    "Compare value with the supplied price"
+  ]
+}

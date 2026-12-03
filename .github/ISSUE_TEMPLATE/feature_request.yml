@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a change to a lens or how it is installed.
+title: "Feature: "
+labels: [enhancement]
+body:
+  - type: input
+    id: lens
+    attributes:
+      label: Skill or feature
+      placeholder: buffett-lens
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: A public ticker or example prompt helps if the request is about a lens.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change?
+      description: Describe the result you would expect and link to the evidence if relevant.
+    validations:
+      required: true

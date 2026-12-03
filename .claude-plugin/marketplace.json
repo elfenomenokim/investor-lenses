@@ -1,0 +1,14 @@
+{
+  "name": "investor-lenses",
+  "description": "Investor Lenses is a collection of agent skills for investment analysis.",
+  "owner": {
+    "name": "El Fenomeno"
+  },
+  "plugins": [
+    {
+      "name": "buffett-lens",
+      "source": "./",
+      "description": "Apply Warren Buffett's investment framework to U.S. businesses using SEC filings."
+    }
+  ]
+}
