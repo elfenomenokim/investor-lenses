@@ -1,0 +1,19 @@
+Agent answer (Claude Code + buffett-lens)
+Claude Sonnet excerpt • 2026-12-03
+
+KO: owner's read (FY2025 10-K, filed 2026-02-20; no later quarter, no price)
+
+Moat in the numbers
+Operating margin held at 21–29% and ROIC (proxy) at 14–17% for five years.
+
+Owner earnings
+OCF − capex was weaker: $4.7B in FY2024 and $5.3B in FY2025,
+below the $8.8B of dividends in FY2025.
+My range is $8–10B, and I'd take about $9B as the base.
+
+Margin of safety (my assumptions)
+At an 8% discount rate and 3% growth, $9B of owner earnings is worth about
+$180B, or roughly $42 a share. A 20–25% cushion puts the entry threshold near
+$32–34 a share.
+
+Call: Watch.

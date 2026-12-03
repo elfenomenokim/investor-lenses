@@ -4,118 +4,133 @@
 
 # Investor Lenses
 
-Investor Lenses is a collection of agent skills for investment analysis.
+Agent skills that give Claude Code and Codex a great investor's judgment, starting with buffett-lens: Buffett's framework grounded in SEC filings.
 
 [한국어](README.ko.md) · Python 3.10+ for SEC data · Node.js for the skills CLI
 
 [![license](https://img.shields.io/github/license/elfenomenokim/investor-lenses)](LICENSE)
 
-[Install](#install) · [Quick start](#quick-start) · [Reference](#reference)
+[What it does](#what-it-does) · [Install](#install) · [Quick start](#quick-start) · [Does it help?](#does-it-actually-help)
 
 </div>
 
-The first skill, `buffett-lens`, applies Warren Buffett's framework to business
-quality, owner earnings, valuation, and capital allocation. The agent writes as
-an analyst by default. It uses first person as Buffett only when you ask.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/demo/dark.gif">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/demo/light.gif" width="900" alt="Terminal demo: verify the Codex install, read Coca-Cola’s SEC revenue with filing provenance, and see how the agent reaches a Watch conclusion">
+  </picture>
+</p>
+
+**Give your coding agent the judgment of a value investor.** `buffett-lens` is an Agent Skill for
+Claude Code, Codex and other Agent Skills agents. Ask about a company and the agent works through it
+the way Warren Buffett's shareholder letters describe: is the business understandable, does the moat
+show up in the numbers, what does the owner actually earn, and what price would leave a margin of
+safety. It pulls the figures straight from SEC filings, and it says **Too hard** when the evidence
+isn't there instead of inventing a value.
+
+## What it does
+
+- **Thinks like an owner, step by step.** Circle of competence → moat → owner earnings → intrinsic value
+  range → margin of safety → comparison with cash, index funds and buybacks. Every answer ends with one
+  call — Buy, Hold, Watch, Pass or **Too hard** — plus the fact that would change it and when to check again.
+- **Reads the real numbers.** A bundled helper (`scripts/sec_facts.py`, standard-library Python, no API key)
+  pulls up to ten years of 10-K figures from SEC EDGAR — revenue, margins, cash flow, capex, debt, buybacks —
+  and computes owner-earnings proxies, ROE and ROIC. Every value carries its filing, accession number and
+  date, and banks and insurers get the metrics that fit them instead of meaningless ones.
+- **Knows the valuation toolkit.** Owner earnings, look-through earnings, the retained-dollar test,
+  buyback accretion, stock-paid acquisitions, real after-tax returns and event-driven investments.
+- **Knows the industries.** Playbooks for insurance and float, reinsurance, banks, consumer brands,
+  railroads, utilities, energy, housing, media and technology, plus market-level checks such as interest
+  rates, inflation and market cap to GNP.
+- **Learns from dated cases.** Fifteen worked examples from Buffett's own decisions — BNSF, Bank of America,
+  the Japanese trading houses, PetroChina, Tesco, Dexter and more — with what each one teaches.
+- **Cites its sources.** Quotes are checked against the Berkshire Hathaway letters and labelled with the
+  year; anything that could not be verified is paraphrased, not put in quotation marks.
+- **Talks like an analyst.** It explains in plain language by default and speaks in Buffett's first
+  person only when you ask for it.
+
+## What an answer looks like
+
+Asked about Coca-Cola with the SEC helper's output (FY2021–FY2025 10-K data, no share price supplied):
+
+> **Moat in the numbers:** Operating margin held at 21–29% and ROIC (proxy) at 14–17% for five years.
+> Revenue grew about 5.5% a year, from $38.7B to $47.9B, with the diluted share count flat at about 4.3B.
+>
+> **Owner earnings:** NI + D&A − capex ran $9.3–10.0B for four years, then $12.0B in FY2025. OCF − capex
+> was weaker: $4.7B in FY2024 and $5.3B in FY2025, below the $8.8B of dividends. Capex now runs about twice
+> D&A, so maintenance capex probably exceeds D&A. My range is **$8–10B**, base about $9B.
+>
+> **Margin of safety (my assumptions):** Net debt about $35B. At an 8% discount rate and 3% growth, $9B of
+> owner earnings is worth about $180B, or **roughly $42 a share**; a 20–25% cushion puts the entry
+> threshold near **$32–34**.
+>
+> **Call: Watch.** Toward Buy if the price reaches the threshold or owner earnings hold at $12B once cash
+> conversion is explained; toward Pass if OCF − capex stays near $5B or debt keeps rising.
+
+(Claude Sonnet with the skill, 2026-12-03, lightly trimmed. Research assistance, not investment advice.)
 
 ## Install
 
-- **Skills CLI:** `npx skills add elfenomenokim/investor-lenses --skill buffett-lens`.
-- **Claude Code marketplace:** run `/plugin marketplace add elfenomenokim/investor-lenses`,
-  then `/plugin install buffett-lens@investor-lenses` in your Claude Code session.
-- **Manual, Claude Code:** copy the whole `skills/buffett-lens/` folder from this
-  repository into your project's `.claude/skills/` directory.
-- **Manual, Codex:** copy the same folder into your project's `.agents/skills/`
-  directory. Keep its `references/` and `scripts/` folders with `SKILL.md`.
+- **Skills CLI:** `npx skills add elfenomenokim/investor-lenses --skill buffett-lens`
+- **Claude Code marketplace:** `/plugin marketplace add elfenomenokim/investor-lenses`, then
+  `/plugin install buffett-lens@investor-lenses`
+- **Manual:** copy the whole `skills/buffett-lens/` folder into your project's `.claude/skills/`
+  (Claude Code) or `.agents/skills/` (Codex). Keep `references/` and `scripts/` with `SKILL.md`.
 
 ## Quick start
 
-For example, from your project install for Codex and check the bundled Python
-entry point. Use your agent's install route above instead if needed.
-
 ```sh
 npx skills add elfenomenokim/investor-lenses --skill buffett-lens --agent codex --yes
-npx skills list --agent codex
-python3 .agents/skills/buffett-lens/scripts/sec_facts.py --help
-```
-
-Output excerpts from the same commands against a local package on macOS:
-
-```text
-Found 1 skill
-Selected 1 skill: buffett-lens
-…
-buffett-lens ./.agents/skills/buffett-lens
-…
-Annual fundamentals from SEC XBRL company facts (10-K only).
+export SEC_USER_AGENT="Your Name you@example.com"   # the SEC asks every client for a contact
+python3 .agents/skills/buffett-lens/scripts/sec_facts.py KO --years 5
 ```
 
 Then ask your agent:
 
-> Use buffett-lens to analyze Apple (AAPL). Use the latest available annual SEC filing to test
-> whether the moat shows up in the numbers. Estimate a range for owner earnings,
-> show what would invalidate the thesis, and ask me for a dated share price
-> before judging the margin of safety.
+> Use buffett-lens on Apple. Pull the latest annual SEC data, test whether the moat shows up in the
+> numbers, estimate owner earnings, and tell me what price would give a margin of safety.
 
-For a live SEC request, set `SEC_USER_AGENT` to your name and an email address
-where the SEC can contact you. For example, in a POSIX shell:
+## Does it actually help?
 
-```sh
-export SEC_USER_AGENT="Your Name you@example.com"
-python3 .agents/skills/buffett-lens/scripts/sec_facts.py AAPL --years 5 --json
-```
+We tested it blind. The same model (Claude Sonnet) answered 15 investing questions twice each, once with
+the skill and once without, in a clean setup with no other instructions. A different model (GPT) graded
+each pair against fixed answer keys without knowing which answer used the skill.
 
-## Why
+| Out of 30 pairs | Count |
+| --- | --- |
+| The answer with buffett-lens was better | **15** |
+| Both were equally good | 14 |
+| The answer without it was better | 1 |
 
-A prompt that only asks an agent to imitate Buffett can produce confident
-prose without checking the business. This skill pairs a dated reasoning
-framework with a helper that pulls U.S. filing facts directly from SEC EDGAR.
-It separates reported figures from the assumptions needed to estimate owner
-earnings. It can return **Too hard** when the inputs do not support a valuation.
+The biggest gap came where a confident answer is the wrong answer. Given one year of earnings and a press
+release, the plain model produced a "provisional" $4B–$15B value range; with the skill it said **Too hard**
+and listed the documents it would need. On simple valuation arithmetic both did well. The single loss came
+from the skill citing a source it could not back up. It is a small, model-graded sample — details, keys and
+the runner are in [evals/](evals/results-v0.1.0.md) (`evals/run_eval.py` needs the `claude` and
+`codex` CLIs or your own commands).
 
-[OpenBB](https://github.com/OpenBB-finance/OpenBB) covers broader data and research
-needs across providers. [FinRobot](https://github.com/AI4Finance-Foundation/FinRobot)
-can orchestrate multi-agent financial workflows. Use this skill when you want
-one analyst's decision framework inside the agent you already use, with no
-Python dependencies beyond the standard library.
+## How it differs
+
+Prompting an agent to "act like Buffett" produces confident prose without checking the business. OpenBB
+and FinRobot are broad data and multi-agent research platforms. buffett-lens is one investor's decision
+framework that drops into the agent you already use, grounded in primary filings, with no dependencies
+beyond the Python standard library.
 
 ## Reference
 
 | File | Contents |
 | --- | --- |
-| [`SKILL.md`](skills/buffett-lens/SKILL.md) | When the lens applies and how it makes a decision |
-| [`references/persona.md`](skills/buffett-lens/references/persona.md) | Documented views, voice, and time boundaries |
-| [`references/work.md`](skills/buffett-lens/references/work.md) | Reasoning, case studies, and valuation checks |
-| [`scripts/sec_facts.py`](skills/buffett-lens/scripts/sec_facts.py) | SEC fundamentals; run with `--help` for input options |
-
-## Evaluation
-
-Blind A/B test, 15 cases x 2 seeds = 30 pairs, run 2026-12-03 ([full results](evals/results-v0.1.0.md)):
-the same model (Claude Sonnet) answered each case with and without `buffett-lens` in a clean
-context, and a different model family (GPT) graded the anonymized answers against fixed keys.
-
-| | With buffett-lens | Without |
-| --- | --- | --- |
-| Pairs won | **15** | 1 |
-| Ties | 14 | 14 |
-| Mean score (max 6) | **4.23** | 3.47 |
-
-The lens helps most where a confident answer is the wrong answer: with missing data or an
-out-of-competence business, it stopped and said **Too hard** instead of inventing a value range
-(F08, F09). On plain valuation arithmetic the base model was already strong, so most of those
-cases tie. Small sample, model-graded, no human review; the one loss came from the skill
-citing a source it could not back up. Reproduce with `evals/run_eval.py` (needs the `claude` and `codex` CLIs, or pass your own answer and grader commands).
-
+| [`SKILL.md`](skills/buffett-lens/SKILL.md) | When the lens applies and how it reaches a call |
+| [`references/persona.md`](skills/buffett-lens/references/persona.md) | Principles, thresholds, dated views and voice |
+| [`references/work.md`](skills/buffett-lens/references/work.md) | Valuation formulas, industry playbooks, checklists, worked cases |
+| [`scripts/sec_facts.py`](skills/buffett-lens/scripts/sec_facts.py) | SEC fundamentals with provenance; `--help` for options |
 
 ## Limits
 
-- The bundled helper uses annual 10-K data for U.S. domestic filers, not
-  quarterly filings or foreign issuer forms. It does not provide a stock
-  price feed. Supply a price and its date for any price-dependent judgment.
-- SEC reports are periodic. A missing figure is not zero, and total capital
-  spending does not establish maintenance capital spending.
-- This is research assistance, not personalized investment advice. Verify
-  figures and assumptions against the source filing before relying on a result.
+- U.S. domestic 10-K filers only (no 20-F/40-F, no quarterly data) and no stock-price feed: give a price
+  and its date for any price-dependent call.
+- A missing figure is not zero, and total capex is not maintenance capex.
+- Research assistance, not personalized investment advice. Check figures against the filing.
 
 **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and checks.  
 **License:** [MIT](LICENSE).  
