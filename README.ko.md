@@ -32,6 +32,15 @@ Claude Code와 Codex에 뛰어난 투자자의 판단력을 더하는 에이전�
 싸다고 말해 주지 않습니다. 다모다란이 공개한 데이터(내재 주식위험프리미엄, 국가위험프리미엄,
 업종별 자본비용)를 기준일과 함께 직접 읽고, 은행에는 FCFF 모형을 쓰지 않습니다.
 
+## 어떻게 동작하나요
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-dark.ko.svg">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-light.ko.svg" width="640" alt="순서도: 기업 질문이 sec_facts.py로 10-K 수치를 가져오고, buffett-lens는 해자와 오너 어닝으로 가치 범위와 안전마진을, damodaran-lens는 damodaran_data.py와 dcf.py로 주당 가치와 가격이 요구하는 가정을 낸다. 근거가 충분하면 판단 하나, 아니면 부족한 자료를 밝히고 Too hard">
+  </picture>
+</p>
+
 ## 무엇을 하나요
 
 ### buffett-lens

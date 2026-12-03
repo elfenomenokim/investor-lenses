@@ -1,0 +1,11 @@
+flowchart TD
+    Q["기업을 묻는다"] --> S["sec_facts.py<br/>10-K 수치와 공시 출처"]
+    S --> B["buffett-lens<br/>이해할 수 있는 사업인가?<br/>해자가 숫자에 보이나? 오너 어닝"]
+    S --> D["damodaran-lens<br/>이야기를 성장, 이익률,<br/>재투자, 자본비용으로"]
+    DD["damodaran_data.py<br/>ERP, 국가위험, 업종별<br/>자본비용과 기준일"] --> D
+    B --> BV["가치 범위와<br/>안전마진"]
+    D --> DV["dcf.py<br/>주당 가치와<br/>가격이 요구하는 가정"]
+    BV --> C{"근거가 충분한가?"}
+    DV --> C
+    C -->|예| CALL["판단 하나<br/>매수 · 보유 · 관찰 · 패스"]
+    C -->|아니오| TH["Too hard<br/>부족한 자료를 밝힘"]

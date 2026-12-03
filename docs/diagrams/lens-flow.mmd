@@ -1,0 +1,11 @@
+flowchart TD
+    Q["You ask about a company"] --> S["sec_facts.py<br/>10-K figures, each with its filing"]
+    S --> B["buffett-lens<br/>understandable? moat in the numbers?<br/>owner earnings"]
+    S --> D["damodaran-lens<br/>story to growth, margin,<br/>reinvestment, cost of capital"]
+    DD["damodaran_data.py<br/>ERP, country risk, industry<br/>cost of capital, with dates"] --> D
+    B --> BV["Value range and<br/>margin of safety"]
+    D --> DV["dcf.py<br/>value per share and<br/>what the price requires"]
+    BV --> C{"Enough evidence?"}
+    DV --> C
+    C -->|Yes| CALL["One call<br/>Buy · Hold · Watch · Pass"]
+    C -->|No| TH["Too hard<br/>names the missing data"]

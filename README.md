@@ -34,6 +34,15 @@ requires instead of what you hope it means. It reads Aswath Damodaran's own publ
 implied equity risk premium, country risk premiums, cost of capital by industry — with the date of
 each one, and refuses to run a FCFF model on a bank.
 
+## How it works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-dark.svg">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-light.svg" width="640" alt="Flowchart: a question about a company goes to sec_facts.py for 10-K figures; buffett-lens checks the moat and owner earnings for a value range and margin of safety; damodaran-lens adds damodaran_data.py and dcf.py for value per share and what the price requires; with enough evidence the answer ends in one call, otherwise Too hard with the missing data named">
+  </picture>
+</p>
+
 ## What it does
 
 ### buffett-lens
