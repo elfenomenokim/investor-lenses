@@ -1,16 +1,18 @@
 {
-  "name": "buffett-lens",
-  "sentence": "Analyze businesses like an owner, grounded in SEC filings.",
-  "tag": "Agent skill",
+  "name": "investor-lenses",
+  "sentence": "Agent skills that give Claude Code and Codex a great investor's judgment.",
+  "tag": "AGENT SKILLS",
   "terminal": [
-    "$ claude plugin validate --strict .",
-    "Provides:",
-    "  ❯ skills: buffett-lens:buffett-lens",
-    "✔ Validation passed"
+    "KO: owner's read (FY2025 10-K)",
+    "Operating margin held at 21–29%",
+    "ROIC (proxy) at 14–17% for five years",
+    "Owner earnings: my range is $8–10B",
+    "Call: Watch."
   ],
   "flow": [
-    "Read SEC filings",
-    "Test the moat and owner earnings",
-    "Compare value with the supplied price"
+    "SEC filings and dated datasets",
+    "buffett-lens: moat, owner earnings",
+    "damodaran-lens: story to value",
+    "One call, or \"Too hard\""
   ]
 }

@@ -1,9 +1,9 @@
 # Demo recording
 
 From the repository root, use Python 3, Node.js, ffmpeg with VideoToolbox, and
-`vhs-safe` on PATH. The maintainer's patched VHS launcher uses a dedicated
-Playwright headless shell. Stock VHS v0.12.1 can ignore the browser override
-and open Google Chrome, so do not substitute it or a signed-in browser.
+`vhs-safe` on PATH. `vhs-safe` runs VHS v2, which renders frames itself and
+starts no browser; the dedicated Playwright headless shell is still used for
+the other renders below. Do not substitute a signed-in browser.
 
 ```sh
 HEADLESS_SHELL=/path/to/dedicated/headless_shell bash docs/demo/record.sh
