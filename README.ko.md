@@ -36,8 +36,8 @@ Claude Code와 Codex에 뛰어난 투자자의 판단력을 더하는 에이전�
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-dark.ko.svg">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-light.ko.svg" width="640" alt="순서도: 기업 질문이 sec_facts.py로 10-K 수치를 가져오고, buffett-lens는 해자와 오너 어닝으로 가치 범위와 안전마진을, damodaran-lens는 damodaran_data.py와 dcf.py로 주당 가치와 가격이 요구하는 가정을 낸다. 근거가 충분하면 판단 하나, 아니면 부족한 자료를 밝히고 Too hard">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-dark.ko.png">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-light.ko.png" width="560" alt="기업에 대해 물으면 SEC 공시에서 숫자를 항목마다 출처와 함께 가져옵니다. buffett-lens는 좋은 사업인지, 주인이 버는 돈은 얼마인지 따져 매수, 보유, 관찰, 패스, Too hard 가운데 하나로 답합니다. damodaran-lens는 이야기를 성장과 위험의 숫자로 바꿔 주당 가치와 지금 가격이 요구하는 성과를 알려 줍니다.">
   </picture>
 </p>
 

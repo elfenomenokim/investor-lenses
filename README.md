@@ -38,8 +38,8 @@ each one, and refuses to run a FCFF model on a bank.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-dark.svg">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-light.svg" width="640" alt="Flowchart: a question about a company goes to sec_facts.py for 10-K figures; buffett-lens checks the moat and owner earnings for a value range and margin of safety; damodaran-lens adds damodaran_data.py and dcf.py for value per share and what the price requires; with enough evidence the answer ends in one call, otherwise Too hard with the missing data named">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-dark.png">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/investor-lenses/main/docs/diagrams/lens-flow-light.png" width="560" alt="You ask about a company and its figures come from SEC filings, each with its source. buffett-lens asks whether it is a good business and what the owner earns, and ends in one call: Buy, Hold, Watch, Pass or Too hard. damodaran-lens turns the story into growth and risk, and ends in a value per share and what today's price would need.">
   </picture>
 </p>
 

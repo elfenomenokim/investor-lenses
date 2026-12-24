@@ -1,0 +1,58 @@
+{
+ "out": "lens-flow-{theme}{ko}",
+ "width": 560,
+ "accent": ["#143B36", "#9FD3C2"],
+ "stack": [
+  {
+   "box": ["You ask about a company", "기업에 대해 물음"],
+   "look": "accent"
+  },
+  {
+   "arrow": ""
+  },
+  {
+   "box": ["Its figures", "그 회사의 숫자"],
+   "note": ["from SEC filings, each with its source", "SEC 공시에서, 항목마다 출처와 함께"]
+  },
+  {
+   "cols": [
+    [
+     {
+      "arrow": ""
+     },
+     {
+      "box": ["buffett-lens", "buffett-lens"],
+      "note": ["Is it a good business?\nWhat does the owner earn?", "좋은 사업인가\n주인이 버는 돈은 얼마인가"],
+      "look": "soft"
+     },
+     {
+      "arrow": ""
+     },
+     {
+      "box": ["One call", "판단 하나"],
+      "note": ["Buy, Hold, Watch, Pass\nor “Too hard”", "매수, 보유, 관찰, 패스\n또는 “Too hard”"],
+      "look": "accent"
+     }
+    ],
+    [
+     {
+      "arrow": ""
+     },
+     {
+      "box": ["damodaran-lens", "damodaran-lens"],
+      "note": ["What growth and risk\ndoes the story mean?", "이 이야기의 성장과 위험은\n숫자로 얼마인가"],
+      "look": "soft"
+     },
+     {
+      "arrow": ""
+     },
+     {
+      "box": ["Value per share", "주당 가치"],
+      "note": ["and what today's price\nwould need", "그리고 지금 가격이\n요구하는 성과"],
+      "look": "accent"
+     }
+    ]
+   ]
+  }
+ ]
+}

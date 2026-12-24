@@ -2,8 +2,7 @@
 
 From the repository root, use Python 3, Node.js, ffmpeg with VideoToolbox, and
 `vhs-safe` on PATH. `vhs-safe` runs VHS v2, which renders frames itself and
-starts no browser; the dedicated Playwright headless shell is still used for
-the other renders below. Do not substitute a signed-in browser.
+starts no browser.
 
 ```sh
 HEADLESS_SHELL=/path/to/dedicated/headless_shell bash docs/demo/record.sh
@@ -27,16 +26,8 @@ typing. The script also creates `.tmp/buffett-lens-demo.mp4`, an H.264 1280×720
 light cut. Inspect the first, filing and final frames of both GIFs, plus the
 MP4. The work directory printed by the script can be removed after inspection.
 
-`frame.png` is the final light frame. Inspect it before composing the
-1280×640 social card. From the repository root, with the same dedicated shell:
-
-```sh
-mkdir -p .tmp
-profile="$(mktemp -d "$PWD/.tmp/demo-social.XXXXXXXX")"
-"$HEADLESS_SHELL" --user-data-dir="$profile" --window-size=1280,640 \
-  --force-device-scale-factor=1 --screenshot="$PWD/docs/social.png" \
-  "file://$PWD/docs/demo/social.html"
-```
+`frame.png` is the final light frame. `docs/social.png` is drawn from
+`docs/social.json`, not from this recording.
 
 The README's remote image URLs become live after the maintainer publishes
 the updated package.
