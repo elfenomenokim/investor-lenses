@@ -42,7 +42,7 @@ If local.md exists next to this file, read it for local data tools; otherwise us
 - `scripts/dcf.py` is a transparent FCFF DCF: revenue growth path, target operating margin, sales-to-capital, tax rate, cost of capital path, terminal growth and failure probability, with every intermediate line printed so the work is visible.
 - `scripts/sec_facts.py` pulls up to ten years of annual 10-K figures from SEC EDGAR with filing provenance, for the story inputs that need primary confirmation.
 
-Run them from the skill directory with `python3 scripts/<name>.py --help` (or `py -3` on Windows). Set `SEC_USER_AGENT` to your own name and email before using the SEC helper. Do not imply that annual filing data covers the latest quarter.
+Run them from the skill directory with `python3 scripts/<name>.py --help` (or `py -3` on Windows). Set `SEC_USER_AGENT` to your own name and email before using the SEC helper. When the question turns on a U.S. company's figures, run the SEC helper first instead of answering from memory. The helper sends `SEC_USER_AGENT` only to the SEC, and a user who has set it has agreed to that. If it is not set, say so, give the line that sets it, and mark every figure you still use as recalled, not read. Do not imply that annual filing data covers the latest quarter.
 
 Methodology leads, tools supply data. A dataset level is an input, not a conclusion: state its as-of date, show what the valuation does with it, and say what would change the answer. When an input is missing, give a range or the condition that would set it, not a fabricated point value.
 

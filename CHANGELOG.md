@@ -2,6 +2,23 @@
 
 Notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+## [0.2.1] - 2026-12-26
+
+### Fixed
+
+- Asked a short question, an agent often answered from memory and did not run the SEC helper, because it was
+  unsure whether it may send your contact. Both skills now say to run the helper first when a company's
+  figures matter, that a set `SEC_USER_AGENT` is your agreement, and to mark recalled figures as recalled.
+
+### Changed
+
+- Rewrote the English and Korean READMEs around one question and a four-step first use that installs both skills.
+- Moved the diagram, lens descriptions, valuation commands, sample answers, test method, file list and
+  limits to `docs/details.md` and `docs/ko/details.md`.
+- New repository, marketplace and social preview descriptions.
+
 ## [0.2.0]
 
 ### Added

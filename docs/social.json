@@ -1,6 +1,6 @@
 {
   "name": "investor-lenses",
-  "sentence": "Agent skills that give Claude Code and Codex a great investor's judgment.",
+  "sentence": "Is this U.S. company worth owning? Ask Claude or Codex.",
   "tag": "AGENT SKILLS",
   "terminal": [
     "KO: owner's read (FY2025 10-K)",
